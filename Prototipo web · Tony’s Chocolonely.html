@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prototipo web · Tony’s Chocolonely</title>
+<meta name="claude:search" content="Prototipo interactivo del sitio web de Tony’s Chocolonely, marca holandesa de chocolate con causa. Permite comprar una barra, crear una cuenta y unirse a la comunidad Chocofans, con vista de escritorio y de smartphone. Estilo colorido y de bloques, con rojo, azul y amarillo. Parecido a una tienda en línea de chocolate.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+:root{--red:#E4292F;--blue:#1E3FA8;--yel:#FFD400;--pink:#F7A8C4;--org:#F58220;--sky:#7FC8F0;--ink:#1A1A1A;--cream:#FFF4E0;--stage:#E9E2D6;--bar:#fff;--barink:#1A1A1A;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--stage:#17110F;--bar:#2B1E19;--barink:#FFF4E0}}
+:root[data-theme="dark"]{--stage:#17110F;--bar:#2B1E19;--barink:#FFF4E0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--stage);color:var(--ink);font-family:'Courier Prime','Courier New',monospace;font-size:16px;line-height:1.5}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--bar);color:var(--barink);font-size:14px}
+.top button{font:inherit;font-weight:700;padding:6px 14px;border:2px solid var(--barink);background:transparent;color:var(--barink);cursor:pointer}
+.top button.on{background:var(--yel);color:#1A1A1A}
+.top button:hover{background:var(--red);color:#fff}
+.stage{padding:16px}
+.dev{position:relative;container-type:inline-size;margin:0 auto;max-width:1440px;background:var(--cream);border:3px solid var(--ink)}
+.mobile .dev{width:390px;height:780px;overflow-y:auto;border:10px solid #111;border-radius:40px}
+@media (max-width:480px){.stage{padding:0}.mobile .dev{width:100%;height:calc(100vh - 56px);border:0;border-radius:0}}
+h1,h2,h3,.f{font-family:'Bowlby One','Arial Black',Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.05;margin:0}
+h2{font-size:34px;margin-bottom:18px}h3{font-size:17px;margin:10px 0 4px}
+p{margin:0 0 10px}
+a,.lk{color:inherit;cursor:pointer}
+.hd{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;display:flex;align-items:center;gap:20px;padding:12px 24px}
+.lg{font-family:'Bowlby One',Impact,sans-serif;font-size:22px;line-height:1;text-decoration:none;color:#fff;text-transform:uppercase}.lg span{color:var(--yel)}
+.nv{display:flex;gap:18px}
+.nv a{color:#fff;font-weight:700;text-decoration:none;padding:6px 2px;border-bottom:3px solid transparent;transition:border-color .15s}
+.nv a:hover,.nv a.on{border-color:var(--yel)}
+.sr{margin-left:auto;display:flex;gap:8px;align-items:center}
+.hd input,.fm input,.sb input{padding:10px 12px;border:3px solid var(--ink);font:inherit;background:#fff;color:#1A1A1A;min-width:0}
+.hd input{width:170px;padding:7px 10px}
+input:focus-visible,button:focus-visible,a:focus-visible,.pc:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ic{background:var(--yel);color:#1A1A1A;border:3px solid var(--ink);padding:7px 12px;font:inherit;font-weight:700;cursor:pointer;transition:background .15s}
+.ic:hover{background:#fff}
+.mb,.mc,.dr{display:none}
+.btn{display:inline-block;font-family:'Bowlby One',Impact,sans-serif;text-transform:uppercase;background:var(--yel);color:#1A1A1A;border:3px solid var(--ink);padding:13px 20px;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s,background .12s;font-size:15px;text-decoration:none}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);background:#fff}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.rd{background:var(--red);color:#fff}.btn.rd:hover{background:var(--blue)}
+.btn.bl{background:var(--blue);color:#fff}.btn.bl:hover{background:var(--red)}
+.sec{padding:40px 28px}
+.gr{display:grid;gap:12px}
+.hero{background:var(--red);color:#fff;display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;padding:48px 28px;overflow:hidden}
+.hero h1{font-size:64px;margin:14px 0}.hero h1 span{color:var(--yel);font-size:.62em;display:block}
+.tag{display:inline-block;background:var(--yel);color:var(--blue);padding:6px 14px;transform:rotate(-3deg);font-family:'Bowlby One',Impact,sans-serif;text-transform:uppercase;font-size:14px}
+.packs{display:flex;gap:10px;justify-content:center}
+.packs .pk:nth-child(1){transform:rotate(-6deg)}.packs .pk:nth-child(3){transform:rotate(6deg)}
+.pk{aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:space-between;padding:12px;border:3px solid var(--ink);width:100%;font-family:'Bowlby One',Impact,sans-serif;font-size:11px;line-height:1.05;text-transform:uppercase}
+.pk .rb{font-style:normal;background:var(--yel);color:var(--blue);transform:rotate(-4deg);padding:6px 8px;text-align:center;font-size:13px}
+.c4{grid-template-columns:1.4fr 1fr 1.2fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c2{grid-template-columns:1fr 1fr}.pg{grid-template-columns:1fr 1.1fr;gap:28px}
+.cat{padding:22px;min-height:140px;display:flex;align-items:flex-end;border:3px solid var(--ink);cursor:pointer;font-family:'Bowlby One',Impact,sans-serif;text-transform:uppercase;font-size:20px;transition:transform .15s,box-shadow .15s}
+.cat:hover{transform:translateY(-4px);box-shadow:0 6px 0 var(--ink)}
+.pc{background:#fff;border:3px solid var(--ink);padding:12px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.pc:hover{transform:translateY(-4px);box-shadow:0 6px 0 var(--ink)}
+.pc .lk{font-weight:700;color:var(--blue)}.pc:hover .lk{text-decoration:underline}
+.bx{padding:20px;border:3px solid var(--ink)}
+.bx.r{background:var(--red);color:#fff}.bx.b{background:var(--blue);color:#fff}.bx.y{background:var(--yel)}.bx.p{background:var(--pink)}.bx.k{background:var(--ink);color:#fff}.bx.w{background:#fff}
+.big{font-family:'Bowlby One',Impact,sans-serif;font-size:30px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{font:inherit;font-weight:700;padding:8px 14px;border:3px solid var(--ink);background:#fff;cursor:pointer;transition:background .12s}
+.chip:hover{background:var(--pink)}.chip.on{background:var(--ink);color:#fff}
+.fm{display:grid;gap:10px;max-width:480px}.fm label{font-weight:700}
+.er{color:var(--red);font-weight:700;min-height:1.4em}
+.st{display:flex;align-items:center;gap:8px}.st button{width:38px;height:38px;border:3px solid var(--ink);background:#fff;font:inherit;font-weight:700;font-size:20px;cursor:pointer}.st button:hover{background:var(--yel)}
+.row .pk{font-size:7px;padding:5px}.row .pk .rb{font-size:7px;padding:3px}
+.row{display:grid;grid-template-columns:70px 1fr auto;gap:14px;align-items:center;background:#fff;border:3px solid var(--ink);padding:10px;margin-bottom:10px}
+.ft{background:var(--ink);color:#fff;padding:32px 28px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:20px;font-size:14px}
+.ft a{display:block;margin-bottom:6px;text-decoration:none}.ft a:hover{color:var(--yel);text-decoration:underline}
+.toast{position:sticky;bottom:16px;margin:0 auto;width:max-content;max-width:90%;background:var(--ink);color:#fff;padding:10px 18px;border:3px solid var(--yel);opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}.toast.on{opacity:1}
+@container (max-width:700px){
+.hd{padding:10px 14px;gap:10px}.nv,.sr{display:none}.mb{display:inline-block}.mc{display:inline-block;margin-left:auto}.lg{font-size:18px}
+.dr.open{display:grid;gap:10px;background:var(--ink);padding:14px}.dr a{color:#fff;font-weight:700;text-decoration:none;padding:6px 0}.dr input{padding:10px;border:3px solid var(--yel);font:inherit;width:100%}
+.hero{grid-template-columns:1fr;padding:28px 16px}.hero h1{font-size:44px}
+.sec{padding:26px 16px}h2{font-size:26px}
+.c4,.c3,.c2,.pg,.ft{grid-template-columns:1fr 1fr}.pg,.ft{grid-template-columns:1fr}
+.c4 .cat{min-height:100px;font-size:16px;padding:14px}
+.row{grid-template-columns:56px 1fr}.row>:last-child{grid-column:1/-1}
+.btn{padding:12px 16px;font-size:14px}}
+@page{size:A4;margin:0}
+</style>
+</head>
+<body>
+<div class="top"><span><b>Prototipo UI/UX</b> · Tony’s Chocolonely</span><span>Ver en: <button id="b-d" onclick="setMode('')">Escritorio</button> <button id="b-m" onclick="setMode('smartphone')">Smartphone</button></span></div>
+<div class="stage"><div class="dev" id="dev"><div id="app"></div><div class="toast" id="toast" role="status"></div></div></div>
+<script>
+const P=[
+{id:'leche',n:'Leche',c:'#E4292F',t:'#fff',r:'Leche',cat:'Leche',p:6.99,d:'Chocolate con leche cremoso, en la barra de piezas desiguales que nos hizo famosos.'},
+{id:'oscuro',n:'Oscuro 70%',c:'#1E3FA8',t:'#fff',r:'Oscuro 70%',cat:'Oscuro',p:6.99,d:'Intenso y equilibrado: más cacao significa más ingreso para quienes lo cultivan.'},
+{id:'caramelo',n:'Caramelo y sal marina',c:'#7FC8F0',t:'#1A1A1A',r:'Caramelo y sal',cat:'Con sabores',p:7.49,d:'Chocolate con leche con caramelo crujiente y un toque de sal marina.'},
+{id:'pretzel',n:'Leche, pretzel y toffee',c:'#F58220',t:'#1A1A1A',r:'Pretzel y toffee',cat:'Con sabores',p:7.49,d:'Dulce, salado y crocante. La favorita de quienes no se deciden.'},
+{id:'avellana',n:'Leche y avellanas',c:'#F7A8C4',t:'#1A1A1A',r:'Avellanas',cat:'Leche',p:7.49,d:'Trozos de avellana tostada dentro de chocolate con leche muy suave.'},
+{id:'frambuesa',n:'Blanco y frambuesa',c:'#FFD400',t:'#1A1A1A',r:'Frambuesa',cat:'Blanco',p:7.49,d:'Chocolate blanco con frambuesa y caramelo explosivo para sorprender.'}];
+const CATS=['Todos','Leche','Oscuro','Con sabores','Blanco'];
+const S={v:'home',pid:'leche',cart:{},f:'Todos',q:'',menu:false,qty:1,err:'',ok:null};
+const $=i=>document.getElementById(i),money=n=>'$ '+n.toFixed(2),find=id=>P.find(p=>p.id===id);
+const cnt=()=>Object.values(S.cart).reduce((a,b)=>a+b,0);
+const dt=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('es-PE',{day:'numeric',month:'long'})};
+const pk=p=>`<div class="pk" style="background:${p.c};color:${p.t}"><span>Tony’s<br>Chocolonely</span><i class="rb">${p.r}</i></div>`;
+const card=p=>`<div class="pc" tabindex="0" role="link" onclick="go('producto','${p.id}')" onkeydown="if(event.key==='Enter')go('producto','${p.id}')">${pk(p)}<h3>${p.n}</h3><p>${money(p.p)}</p><span class="lk">Ver barra →</span></div>`;
+function go(v,id){S.v=v;if(id){S.pid=id;S.qty=1}S.menu=false;S.err='';render();$('dev').scrollTo&&$('dev').scrollTo(0,0);window.scrollTo(0,0)}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
+function badge(){['cc','cc2','cc3'].forEach(i=>{const b=$(i);if(b)b.textContent=cnt()})}
+function add(id,n){S.cart[id]=(S.cart[id]||0)+n;badge();toast('Agregado al carrito')}
+function chg(id,d){S.cart[id]=(S.cart[id]||0)+d;if(S.cart[id]<=0)delete S.cart[id];render()}
+function filt(f){S.f=f;$('shop').innerHTML=shop()}
+function srch(v){S.q=v;$('shop').innerHTML=shop()}
+function hsearch(e,v){if(e.key==='Enter'){S.q=v;S.f='Todos';go('tienda')}}
+function fail(m){const e=document.querySelector('.er');if(e)e.textContent=m}
+function clr(){S.q='';const i=document.querySelector('.sb input');if(i)i.value='';filt('Todos')}
+function submit(kind){
+ const g=i=>($(i)||{}).value||'';
+ if(kind==='reg'){if(!g('n')||!/\S+@\S+\.\S+/.test(g('e'))||g('k').length<6)return fail('Completa tu nombre, un correo válido y una contraseña de 6 o más caracteres.');S.ok={t:'¡Bienvenida, '+g('n')+'!',p:'Tu cuenta está lista. Ya puedes comprar, seguir tus pedidos y unirte a Chocofans.',b:[['Ir a la tienda','tienda'],['Unirme a Chocofans','comunidad']]}}
+ if(kind==='com'){if(!/\S+@\S+\.\S+/.test(g('e'))||!g('c'))return fail('Escribe un correo válido y tu ciudad.');S.ok={t:'¡Ya eres Chocofan!',p:'Te escribiremos con novedades, retos y la historia detrás de cada barra.',b:[['Ver la tienda','tienda'],['Conocer la misión','nosotros']]}}
+ if(kind==='ped'){if(!/\S+@\S+\.\S+/.test(g('e'))||g('a').length<5)return fail('Escribe un correo válido y tu dirección de entrega.');S.cart={};S.ok={t:'¡Pedido confirmado!',p:'Pedido N.º '+(Math.floor(Math.random()*9000)+1000)+'. Llega entre el '+dt(3)+' y el '+dt(5)+'. Te avisaremos por correo en cada paso.',b:[['Seguir comprando','tienda'],['Volver al inicio','home']]}}
+ go('ok')}
+function shop(){
+ const l=P.filter(p=>(S.f==='Todos'||p.cat===S.f)&&(p.n+p.d).toLowerCase().includes(S.q.toLowerCase()));
+ return `<div class="chips">${CATS.map(c=>`<button class="chip ${c===S.f?'on':''}" onclick="filt('${c}')">${c}</button>`).join('')}</div>`+
+ (l.length?`<div class="gr c3">${l.map(card).join('')}</div>`:`<div class="bx y"><h3>No encontramos barras con esa búsqueda</h3><p>Prueba con otra palabra o revisa todas las categorías.</p><button class="btn" onclick="clr()">Ver todo</button></div>`)}
+const V={
+home:()=>`<section class="hero"><div><span class="tag">Chocolate con causa</span><h1>Tony’s<span>Chocolonely</span></h1><p>Barras de piezas desiguales para recordar que el reparto del cacao todavía no es justo.</p><button class="btn" onclick="go('tienda')">Comprar chocolate</button> <button class="btn bl" onclick="go('nosotros')">Nuestra misión</button></div><div class="packs">${[P[0],P[1],P[3]].map(pk).join('')}</div></section>
+<section class="sec"><h2>Elige tu barra</h2><div class="gr c4">
+<div class="cat" style="background:var(--red);color:#fff" onclick="S.f='Leche';go('tienda')">Leche</div><div class="cat" style="background:var(--blue);color:#fff" onclick="S.f='Oscuro';go('tienda')">Oscuro</div><div class="cat" style="background:var(--pink)" onclick="S.f='Con sabores';go('tienda')">Con sabores</div><div class="cat" style="background:var(--yel)" onclick="S.f='Blanco';go('tienda')">Blanco</div></div></section>
+<section class="sec" style="padding-top:0"><h2>Las favoritas</h2><div class="gr c3">${[P[0],P[3],P[2]].map(card).join('')}</div></section>
+<section class="sec" style="padding-top:0"><div class="gr c3"><div class="bx y"><h3>Entrega con fecha</h3><p>Ves cuándo llega tu pedido antes de pagar.</p></div><div class="bx p"><h3>Ayuda a un clic</h3><p>Chat de soporte visible en todas las páginas.</p></div><div class="bx w"><h3>Cambios claros</h3><p>Cancela hasta 24 h después de comprar.</p></div></div></section>
+<section class="sec" style="padding-top:0"><div class="gr c2"><div class="bx k"><span class="big" style="color:var(--yel)">Misión</span><p style="margin-top:10px">Acabar con la explotación en el cacao de todo el chocolate del mundo, no solo del nuestro.</p><button class="btn" onclick="go('nosotros')">Conoce cómo lo hacemos</button></div><div class="bx b"><span class="big" style="color:var(--yel)">Chocofans</span><p style="margin-top:10px">Únete a la comunidad: novedades primero, retos y la historia de cada barra.</p><button class="btn" onclick="go('comunidad')">Unirme gratis</button></div></div></section>`,
+tienda:()=>`<section class="sec"><h2>Tienda</h2><div class="sb"><input aria-label="Buscar chocolate" placeholder="Busca una barra o un sabor" value="${S.q}" oninput="srch(this.value)" style="width:100%;max-width:420px"></div><div id="shop">${shop()}</div></section>`,
+producto:()=>{const p=find(S.pid);return `<section class="sec"><a class="lk" onclick="go('tienda')" style="font-weight:700">← Volver a la tienda</a><div class="gr pg" style="margin-top:16px"><div style="max-width:360px;width:100%">${pk(p)}</div><div><h2 style="margin-bottom:8px">${p.n}</h2><p class="f" style="font-size:24px">${money(p.p)}</p><p>${p.d}</p><div class="st" aria-label="Cantidad"><button onclick="S.qty=Math.max(1,S.qty-1);go('producto')" aria-label="Menos">−</button><b>${S.qty}</b><button onclick="S.qty+=1;go('producto')" aria-label="Más">+</button></div><p></p><button class="btn rd" onclick="add('${p.id}',S.qty)">Agregar al carrito</button> <button class="btn" onclick="add('${p.id}',S.qty);go('carrito')">Comprar ahora</button><div class="gr" style="margin-top:18px"><div class="bx y"><b>Entrega estimada:</b> entre el ${dt(3)} y el ${dt(5)}.</div><div class="bx p"><b>¿Dudas?</b> Escríbenos por el chat y respondemos el mismo día.</div></div></div></div></section>`},
+carrito:()=>{const ids=Object.keys(S.cart);if(!ids.length)return `<section class="sec"><h2>Tu carrito</h2><div class="bx y"><h3>Está vacío</h3><p>Agrega una barra para empezar tu pedido.</p><button class="btn" onclick="go('tienda')">Ir a la tienda</button></div></section>`;
+ const sub=ids.reduce((a,i)=>a+find(i).p*S.cart[i],0),env=sub>=30?0:4;
+ return `<section class="sec"><h2>Tu carrito</h2><div class="gr pg"><div>${ids.map(i=>{const p=find(i);return `<div class="row"><div>${pk(p)}</div><div><b>${p.n}</b><br>${money(p.p)}</div><div class="st"><button onclick="chg('${i}',-1)" aria-label="Menos">−</button><b>${S.cart[i]}</b><button onclick="chg('${i}',1)" aria-label="Más">+</button><button onclick="delete S.cart['${i}'];render()" aria-label="Quitar" title="Quitar">×</button></div></div>`}).join('')}</div>
+ <div class="bx w"><h3>Resumen</h3><p>Subtotal: ${money(sub)}<br>Envío: ${env?money(env):'Gratis'}<br><b>Total: ${money(sub+env)}</b></p><p class="bx y" style="padding:10px">Llega entre el ${dt(3)} y el ${dt(5)}. Puedes cancelar hasta 24 h después.</p><div class="fm"><label for="e">Correo</label><input id="e" type="email" placeholder="tu@correo.com"><label for="a">Dirección de entrega</label><input id="a" placeholder="Calle, número, ciudad"><div class="er" role="alert">${S.err}</div><button class="btn rd" onclick="submit('ped')">Confirmar pedido</button></div></div></div></section>`},
+registro:()=>`<section class="sec"><h2>Crea tu cuenta</h2><p>Sigue tus pedidos y guarda tus barras favoritas.</p><div class="fm"><label for="n">Nombre</label><input id="n" placeholder="Tu nombre"><label for="e">Correo</label><input id="e" type="email" placeholder="tu@correo.com"><label for="k">Contraseña</label><input id="k" type="password" placeholder="Mínimo 6 caracteres"><div class="er" role="alert">${S.err}</div><button class="btn rd" onclick="submit('reg')">Crear cuenta</button></div></section>`,
+comunidad:()=>`<section class="hero" style="background:var(--yel);color:var(--ink);grid-template-columns:1fr"><div><span class="tag" style="background:var(--red);color:#fff">Comunidad</span><h1 style="font-size:54px">Chocofans</h1><p>Personas que quieren un chocolate sin explotación. Súmate y mueve la conversación.</p></div></section><section class="sec"><div class="gr c3"><div class="bx r"><h3>Novedades primero</h3><p>Conoce los sabores nuevos antes que nadie.</p></div><div class="bx b"><h3>Retos con causa</h3><p>Participa en acciones para hablar del cacao justo.</p></div><div class="bx p"><h3>Historias reales</h3><p>Descubre quién cultiva el cacao de tus barras.</p></div></div><h2 style="margin-top:28px">Únete gratis</h2><div class="fm"><label for="e">Correo</label><input id="e" type="email" placeholder="tu@correo.com"><label for="c">Ciudad</label><input id="c" placeholder="Tu ciudad"><div class="er" role="alert">${S.err}</div><button class="btn rd" onclick="submit('com')">Quiero ser Chocofan</button></div></section>`,
+nosotros:()=>`<section class="sec"><h2>Nuestra misión</h2><p style="max-width:680px">Tony’s Chocolonely nació en 2005 para acabar con la explotación y la esclavitud infantil en el cacao. Trabajamos directo con agricultores de Ghana y Costa de Marfil y mostramos cómo funciona nuestra cadena.</p><div class="gr" style="grid-template-columns:1fr 1.3fr 1fr;margin-top:18px"><div class="bx r"><span class="big">2005</span>nace la marca</div><div class="bx b"><span class="big">+€240 M</span>ingresos en 2025</div><div class="bx y"><span class="big">N.º 1</span>en Países Bajos</div></div><button class="btn rd" style="margin-top:22px" onclick="go('comunidad')">Unirme a Chocofans</button></section>`,
+ok:()=>`<section class="sec"><div class="bx y"><h2>${S.ok.t}</h2><p>${S.ok.p}</p>${S.ok.b.map((b,i)=>`<button class="btn ${i?'bl':'rd'}" onclick="go('${b[1]}')">${b[0]}</button> `).join('')}</div></section>`};
+const nav=[['Tienda','tienda'],['Misión','nosotros'],['Chocofans','comunidad']];
+const header=()=>`<header class="hd"><a class="lg" href="#" onclick="go('home');return false" aria-label="Inicio">Tony’s <span>Chocolonely</span></a><nav class="nv">${nav.map(n=>`<a href="#" class="${S.v===n[1]?'on':''}" onclick="go('${n[1]}');return false">${n[0]}</a>`).join('')}</nav><div class="sr"><input aria-label="Buscar" placeholder="Buscar" onkeydown="hsearch(event,this.value)"><button class="ic" onclick="go('registro')">Ingresar</button><button class="ic" onclick="go('carrito')">Carrito (<b id="cc">0</b>)</button></div><button class="ic mc" onclick="go('carrito')">Carrito (<b id="cc3">0</b>)</button><button class="ic mb" onclick="S.menu=!S.menu;render()" aria-label="Menú">☰ Menú</button></header><div class="dr ${S.menu?'open':''}">${nav.map(n=>`<a href="#" onclick="go('${n[1]}');return false">${n[0]}</a>`).join('')}<input aria-label="Buscar" placeholder="Buscar chocolate" onkeydown="hsearch(event,this.value)"><a href="#" onclick="go('registro');return false">Ingresar</a><a href="#" onclick="go('carrito');return false">Carrito (<b id="cc2">${cnt()}</b>)</a></div>`;
+const footer=()=>`<footer class="ft"><div><b class="f" style="font-size:20px">Tony’s <span style="color:var(--yel)">Chocolonely</span></b><p style="margin-top:10px">Chocolate con causa, desde 2005.</p></div><div><b>Tienda</b><a href="#" onclick="go('tienda');return false">Todas las barras</a><a href="#" onclick="go('carrito');return false">Carrito</a></div><div><b>Marca</b><a href="#" onclick="go('nosotros');return false">Misión</a><a href="#" onclick="go('comunidad');return false">Chocofans</a></div><div><b>Ayuda</b><a href="#" onclick="toast('Chat de soporte (demo)');return false">Chat de soporte</a><a href="#" onclick="go('registro');return false">Mi cuenta</a></div></footer>`;
+function render(){$('app').innerHTML=header()+V[S.v]()+footer();badge()}
+function setMode(m){location.hash=m;applyMode()}
+function applyMode(){const m=location.hash==='#smartphone';document.body.classList.toggle('mobile',m);$('b-m').classList.toggle('on',m);$('b-d').classList.toggle('on',!m)}
+window.addEventListener('hashchange',applyMode);applyMode();render();
+</script>
+</body>
+</html>
